@@ -43,7 +43,9 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => window.scrollTo(0, 0), [tab]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [tab]);
 
   if (!ready) return <div className="loading">Betöltés…</div>;
 

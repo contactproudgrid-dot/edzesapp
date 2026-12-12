@@ -13,7 +13,8 @@ export function Today({ date, setDate, goSettings }: { date: string; setDate: (d
   const plan = dayPlan(program, date);
   const { info } = plan;
   const today = todayKey();
-  const editable = info.status === 'during' && date <= today;
+  // Bármelyik napra lehet naplózni, ami nem a jövőben van (a program előtt is, gyakorlásnak)
+  const editable = date <= today;
 
   return (
     <div className="screen">

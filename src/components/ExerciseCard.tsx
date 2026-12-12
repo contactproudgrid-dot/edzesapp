@@ -92,10 +92,17 @@ export function ExerciseCard({
     if (!wasDone && rs) timer.start(rs, ex.name);
   };
 
+  /** A jobb oldali gomb: a következő még nem kész sorozat kipipálása (mind kész esetén visszavonja az utolsót) */
+  const tickNext = () => {
+    const next = Array.from({ length: n }, (_, i) => i).find((i) => !log[i]?.done);
+    if (next === undefined) change(n - 1, { done: false });
+    else toggle(next);
+  };
+
   return (
     <div className={'ex' + (doneCount >= n ? ' ex-done' : '')}>
-      <button className="ex-head" onClick={() => setOpen(!open)} aria-expanded={open}>
-        <div className="ex-main">
+      <div className="ex-head">
+        <button className="ex-main" onClick={() => setOpen(!open)} aria-expanded={open}>
           <div className="ex-name">
             {ex.name}
             {ex.isNew && <span className="badge">ÚJ</span>}
@@ -106,16 +113,21 @@ export function ExerciseCard({
             {ex.deloaded && <span className="muted">· könnyítve</span>}
           </div>
           {ex.note && <div className="ex-note">{ex.note}</div>}
-          {last && (
-            <div className="ex-last">
-              legutóbb: {last.sets.map((s) => setText(s, ex.unit)).join(', ')}
-            </div>
-          )}
-        </div>
-        <div className="ex-count">
-          {doneCount}/{n}
-        </div>
-      </button>
+          {last && <div className="ex-last">legutóbb: {last.sets.map((s) => setText(s, ex.unit)).join(', ')}</div>}
+          <div className="ex-hint">{open ? 'Bezárás ˄' : 'Eredmények beírása ˅'}</div>
+        </button>
+        <button
+          className={'ex-count' + (doneCount >= n ? ' full' : '')}
+          disabled={!editable}
+          onClick={tickNext}
+          aria-label={`Következő sorozat kipipálása, kész: ${doneCount} / ${n}`}
+        >
+          <span className="ex-count-num">
+            {doneCount}/{n}
+          </span>
+          <span className="ex-count-label">{doneCount >= n ? 'kész' : 'pipa'}</span>
+        </button>
+      </div>
       {open && (
         <div className="ex-body">
           {Array.from({ length: n }, (_, i) => {
@@ -136,7 +148,7 @@ export function ExerciseCard({
             );
           })}
           {ex.rule && program.rules?.[ex.rule] && <div className="rule">{program.rules[ex.rule]}</div>}
-          {!editable && <div className="muted small">A naplózás a program napjain lehetséges.</div>}
+          {!editable && <div className="muted small">Jövőbeli napra még nem lehet naplózni.</div>}
         </div>
       )}
     </div>

@@ -4,6 +4,7 @@ import { fmt, setText, weeklyAverages } from '../logic/stats';
 import { LineChart } from '../components/LineChart';
 import { NumField } from '../components/NumField';
 import { testHistory } from './Today';
+import { Analysis } from '../components/Analysis';
 
 export function Progress() {
   const { program, body, days, updateBody } = useStore();
@@ -24,6 +25,8 @@ export function Progress() {
       <header className="top">
         <h1>Haladás</h1>
       </header>
+
+      <Analysis />
 
       <section className="card">
         <div className="card-title">Ma reggel</div>

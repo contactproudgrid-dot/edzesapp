@@ -5,12 +5,12 @@ Egyszerű, ingyenes edzésnapló. Megnyitáskor a mai edzést mutatja a 21 hetes
 ## Mit tud
 
 - **Ma:** dátum, hét és hét-típus, szakasz kártya (kalória, fehérje, zsír, testsúlycél, folyamatjelző), a mai edzés blokkokba rendezve. ‹ › gombokkal lapozol a napok között.
-- **Napló:** koppints egy gyakorlatra, írd be az eredményt (kg, ismétlés, mp), és pipáld ki a sorozatot. Pipáláskor elindul a pihenőidő-számláló. A gyakorlat alatt látod a legutóbbi eredményedet.
+- **Napló:** koppints egy gyakorlatra, írd be az eredményt (kg, ismétlés, mp), és pipáld ki a sorozatot. Gyorsan is megy: a gyakorlat jobb oldalán lévő „0/3 pipa” gomb minden koppintásra kipipálja a következő sorozatot. Pipáláskor elindul a pihenőidő-számláló. A gyakorlat alatt látod a legutóbbi eredményedet.
 - **Reggeli check-in:** testsúly, hétfőn derékbőség, és egy 1–5 skála alvásra, energiára, izomlázra.
 - **Edzés után:** „Mennyire volt nehéz?” 1–10 skála és rövid megjegyzés.
 - **Könnyített hét (4., 8., 12., 16., 20.):** kevesebb sorozat (×0,65) és teszt blokk: planche hétfőn, front lever kedden, súlyos húzódzkodás és tolódzkodás csütörtökön. Május 9-én mind a négy teszt és egy „Fotó elkészült” pipa.
 - **Hét:** a hét 7 napja, mennyi készült el belőlük.
-- **Haladás:** heti átlag testsúly grafikonon, változás az előző héthez és a szakasz céljához képest, derékbőség, teszteredmények grafikonon, közérzet.
+- **Haladás:** elemzés gyakorlatonként (első alkalom → legutóbbi, rekord, grafikon, minden alkalom sorozatai), heti összesítés (edzésnapok, kész sorozatok, átlagos nehézség), heti átlag testsúly grafikonon, változás az előző héthez és a szakasz céljához képest, derékbőség, teszteredmények grafikonon, közérzet.
 - **Beállítások:** edzésterv szerkesztése az appban, program betöltése/exportálása, adatok mentése/visszaállítása.
 
 ## Telepítés az iPhone főképernyőjére
