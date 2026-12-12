@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Calisthenics Program 4.0 + izomépítő kiegészítések",
+    "start": "2026-12-14",
+    "end": "2027-05-09"
+  },
+  "cycle": {
+    "weekTypes": ["Alap / technika", "Terhelés növelése", "Intenzitás", "Könnyített + teszt"],
+    "deloadFactor": 0.65,
+    "deloadNote": "Könnyített hét: 30–40%-kal kevesebb sorozat."
+  },
+  "phases": [
+    {
+      "id": "bulk",
+      "name": "Tömegelés",
+      "from": "2026-12-14",
+      "to": "2027-02-07",
+      "calories": "2900–3300 kcal",
+      "caloriesNote": "fenntartó + 200–300 kcal",
+      "protein": "140–160 g",
+      "fat": "60–75 g",
+      "weightGoal": "+0,5–1 kg havonta",
+      "weeklyChangeMin": 0.12,
+      "weeklyChangeMax": 0.23
+    },
+    {
+      "id": "cut",
+      "name": "Szálkásítás",
+      "from": "2027-02-08",
+      "to": "2027-05-09",
+      "calories": "2200–2600 kcal",
+      "caloriesNote": "fenntartó − 400–500 kcal",
+      "protein": "140–160 g",
+      "fat": "60–75 g",
+      "weightGoal": "−0,3–0,5 kg hetente",
+      "weeklyChangeMin": -0.5,
+      "weeklyChangeMax": -0.3
+    }
+  ],
+  "rules": {
+    "static": "Statikus: forma → tartásidő → nehezebb fokozat; +1–2 mp, ha minden sorozat szabályos.",
+    "dynamic": "Dinamikus: 4 × 3 → 4 × 4 → 4 × 5, utána nehezebb fokozat.",
+    "weighted": "Súlyos és ÚJ gyakorlatok: ha minden sorozatban megvan a felső ismétlésszám 1–2 tartalékkal, jöhet a súlyemelés.",
+    "endurance": "Állóképesség: az összismétlés fokozatos növelése, 2–3 ismétlés tartalékkal."
+  },
+  "schedule": {
+    "1": ["planche"],
+    "2": ["frontlever"],
+    "3": ["leg-strength"],
+    "4": ["weighted"],
+    "5": ["leg-plyo"],
+    "6": ["hspu", "long-run"],
+    "7": []
+  },
+  "restDayText": "Pihenőnap – teljes pihenő.",
+  "workouts": {
+    "planche": {
+      "name": "Planche max erő + dinamikus",
+      "duration": "75–90 perc",
+      "blocks": [
+        {
+          "title": "Bemelegítés",
+          "kind": "warmup",
+          "items": [
+            { "id": "wu-wrist-mobility", "name": "Wrist mobility", "target": "3 perc" },
+            { "id": "wu-scapula-pushup", "name": "Scapula push-up", "target": "2 × 10" },
+            { "id": "wu-light-planche-lean", "name": "Light planche lean", "target": "2 × 10 mp" }
+          ]
+        },
+        {
+          "title": "Statikus erő",
+          "items": [
+            { "id": "band-full-planche", "name": "Band-assisted full planche hold", "note": "kék gumi", "sets": 3, "target": "5–8", "unit": "sec", "rest": "2–3 perc", "restSec": 150, "rule": "static" },
+            { "id": "one-leg-planche", "name": "One-leg planche hold", "sets": 2, "target": "3–5", "unit": "sec", "rest": "2–3 perc", "restSec": 150, "rule": "static" }
+          ]
+        },
+        {
+          "title": "Dinamikus erő",
+          "items": [
+            { "id": "adv-tuck-planche-pushup", "name": "Advanced tuck planche push-up", "sets": 4, "target": "3–5", "unit": "reps", "rest": "3–4 perc", "restSec": 210, "rule": "dynamic" },
+            { "id": "planche-lean", "name": "Planche lean", "sets": 2, "target": "15–20", "unit": "sec", "rest": "2–3 perc", "restSec": 150, "rule": "static" }
+          ]
+        },
+        {
+          "title": "HSPU technika",
+          "items": [
+            { "id": "light-hspu", "name": "Light HSPU progression", "sets": 2, "target": "3–5", "unit": "reps", "rest": "2–3 perc", "restSec": 150, "rule": "dynamic" }
+          ]
+        },
+        {
+          "title": "Izomépítés",
+          "items": [
+            { "id": "incline-db-press", "name": "Ferde pados kézisúlyzós nyomás 30°", "isNew": true, "sets": 3, "target": "8–12", "unit": "kgreps", "rest": "90 mp", "restSec": 90, "rule": "weighted" },
+            { "id": "lateral-raise", "name": "Oldalemelés", "isNew": true, "sets": 3, "target": "12–20", "unit": "kgreps", "rest": "60 mp", "restSec": 60, "rule": "weighted" }
+          ]
+        },
+        {
+          "title": "Prehab",
+          "kind": "cooldown",
+          "items": [
+            { "id": "wrist-conditioning", "name": "Wrist conditioning", "target": "5–8 perc" }
+          ]
+        }
+      ]
+    },
+    "frontlever": {
+      "name": "Front lever max erő + dinamikus",
+      "duration": "75–90 perc",
+      "blocks": [
+        {
+          "title": "Bemelegítés",
+          "kind": "warmup",
+          "items": [
+            { "id": "wu-scapula-pullup", "name": "Scapula pull-up", "target": "2 × 10" },
+            { "id": "wu-band-straight-arm", "name": "Band straight-arm activation", "target": "2 × 10" },
+            { "id": "wu-tuck-fl", "name": "Tuck front lever", "target": "2 × 5 mp" }
+          ]
+        },
+        {
+          "title": "Statikus erő",
+          "items": [
+            { "id": "half-lay-fl", "name": "Half-lay front lever hold", "sets": 4, "target": "4–6", "unit": "sec", "rest": "2–3 perc", "restSec": 150, "rule": "static" },
+            { "id": "band-full-fl", "name": "Band-assisted full front lever hold", "sets": 2, "target": "5–8", "unit": "sec", "rest": "2–3 perc", "restSec": 150, "rule": "static" }
+          ]
+        },
+        {
+          "title": "Dinamikus erő",
+          "items": [
+            { "id": "adv-tuck-fl-pullup", "name": "Advanced tuck FL pull-up vagy row", "sets": 4, "target": "3–5", "unit": "reps", "rest": "3–4 perc", "restSec": 210, "rule": "dynamic" },
+            { "id": "fl-raise", "name": "Front lever raise", "sets": 2, "target": "3–5", "unit": "reps", "rest": "3–4 perc", "restSec": 210, "rule": "dynamic" }
+          ]
+        },
+        {
+          "title": "Kiegészítő",
+          "items": [
+            { "id": "band-straight-arm-pulldown", "name": "Band straight-arm pulldown", "note": "sárga gumi", "sets": 3, "target": "10–12", "unit": "reps", "rest": "60–90 mp", "restSec": 75 },
+            { "id": "one-arm-db-row", "name": "Egykezes kézisúlyzós evezés", "isNew": true, "note": "karonként", "sets": 3, "target": "8–12", "unit": "kgreps", "rest": "90 mp", "restSec": 90, "rule": "weighted" },
+            { "id": "db-biceps", "name": "Bicepsz kézisúlyzóval", "isNew": true, "sets": 3, "target": "8–12", "unit": "kgreps", "rest": "60–90 mp", "restSec": 75, "rule": "weighted" },
+            { "id": "hollow-body", "name": "Hollow body hold", "sets": 2, "target": "25–35", "unit": "sec", "rest": "60 mp", "restSec": 60 }
+          ]
+        }
+      ]
+    },
+    "leg-strength": {
+      "name": "Láb: erő",
+      "duration": "~55 perc",
+      "blocks": [
+        {
+          "title": "Bemelegítés (7 perc)",
+          "kind": "warmup",
+          "items": [
+            { "id": "wu-cardio", "name": "Kardió", "target": "2 perc" },
+            { "id": "wu-9090", "name": "90/90 csípőváltás" },
+            { "id": "wu-wgs", "name": "World's greatest stretch" },
+            { "id": "wu-ankle", "name": "Bokamobilizálás" },
+            { "id": "wu-goblet-hold", "name": "Goblet guggolás alul tartva" },
+            { "id": "wu-rdl-bar", "name": "RDL üres rúddal" }
+          ]
+        },
+        {
+          "title": "Fő gyakorlatok",
+          "items": [
+            { "id": "squat", "name": "Guggolás", "note": "RIR 2 · a pihenőben csípőhajlító-nyújtás", "sets": 3, "target": "3–5", "unit": "kgreps", "rest": "2,5–3 perc", "restSec": 165, "rule": "weighted" },
+            { "id": "deadlift", "name": "Felhúzás", "note": "RIR 2–3 · a pihenőben 90/90 nyújtás", "sets": 3, "target": "3–5", "unit": "kgreps", "rest": "2,5–3 perc", "restSec": 165, "rule": "weighted" },
+            {
+              "id": "nordic", "name": "Nordic hamstring curl", "sets": 3, "target": "4–6", "unit": "reps", "rest": "90 mp", "restSec": 90,
+              "overrides": [{ "weeks": [1, 2], "sets": 2, "target": "3–4" }]
+            }
+          ]
+        },
+        {
+          "title": "Szuperszett 1",
+          "kind": "superset",
+          "rest": "a kör végén 60 mp",
+          "restSec": 60,
+          "items": [
+            { "id": "sissy-squat", "name": "Sissy squat", "sets": 2, "target": "8–12", "unit": "reps" },
+            { "id": "back-extension", "name": "Hátfeszítés", "sets": 2, "target": "10–15", "unit": "reps" }
+          ]
+        },
+        {
+          "title": "Szuperszett 2",
+          "kind": "superset",
+          "rest": "a kör végén 60 mp",
+          "restSec": 60,
+          "items": [
+            { "id": "single-leg-calf", "name": "Egylábas vádliemelés", "note": "lábanként", "sets": 2, "target": "8–12", "unit": "reps" },
+            { "id": "copenhagen", "name": "Copenhagen plank", "note": "oldalanként", "sets": 2, "target": "15–30", "unit": "sec" }
+          ]
+        },
+        {
+          "title": "Levezetés (4 perc)",
+          "kind": "cooldown",
+          "items": [
+            { "id": "cd-couch", "name": "Couch stretch" },
+            { "id": "cd-pigeon", "name": "Galambpóz" },
+            { "id": "cd-deep-squat", "name": "Mély guggolás-tartás" }
+          ]
+        }
+      ]
+    },
+    "weighted": {
+      "name": "Maximális súlyos erő",
+      "duration": "75–90 perc",
+      "blocks": [
+        {
+          "title": "Bemelegítés",
+          "kind": "warmup",
+          "items": [
+            { "id": "wu-shoulder-mobility", "name": "Shoulder mobility", "target": "3 perc" },
+            { "id": "wu-scapula-pullup-8", "name": "Scapula pull-up", "target": "2 × 8" },
+            { "id": "wu-light-pull-dip", "name": "Könnyű húzódzkodás és tolódzkodás", "target": "2 sorozat" }
+          ]
+        },
+        {
+          "title": "Nehéz",
+          "items": [
+            { "id": "weighted-pullup", "name": "Weighted pull-up", "note": "32,5 kg", "sets": 4, "target": "4–6", "unit": "kgreps", "rest": "3–4 perc", "restSec": 210, "rule": "weighted" },
+            { "id": "weighted-dip", "name": "Weighted dip", "note": "27,5 kg", "sets": 4, "target": "4–6", "unit": "kgreps", "rest": "3–4 perc", "restSec": 210, "rule": "weighted" }
+          ]
+        },
+        {
+          "title": "Visszaterhelő",
+          "items": [
+            { "id": "backoff-pullup", "name": "Húzódzkodás", "isNew": true, "note": "kb. 15 kg", "sets": 2, "target": "8–10", "unit": "kgreps", "rest": "2 perc", "restSec": 120, "rule": "weighted" },
+            { "id": "backoff-dip", "name": "Tolódzkodás", "isNew": true, "note": "kb. 10 kg", "sets": 2, "target": "8–12", "unit": "kgreps", "rest": "2 perc", "restSec": 120, "rule": "weighted" }
+          ]
+        },
+        {
+          "title": "Kiegészítő",
+          "items": [
+            { "id": "vest-bw-row", "name": "Bodyweight row súlymellénnyel", "sets": 3, "target": "8–12", "unit": "reps", "rest": "90 mp", "restSec": 90 },
+            { "id": "band-face-pull", "name": "Band face pull", "note": "lila gumi", "sets": 3, "target": "12–15", "unit": "reps", "rest": "60 mp", "restSec": 60 },
+            { "id": "biceps-curl", "name": "Biceps curl", "sets": 2, "target": "8–12", "unit": "kgreps", "rest": "60–90 mp", "restSec": 75 },
+            { "id": "core", "name": "Core gyakorlat", "sets": 2, "target": "8–12", "unit": "reps", "rest": "60 mp", "restSec": 60 }
+          ]
+        }
+      ]
+    },
+    "leg-plyo": {
+      "name": "Láb: plyometria + sprint",
+      "duration": "~45–55 perc",
+      "blocks": [
+        {
+          "title": "Bemelegítés (10 perc)",
+          "kind": "warmup",
+          "items": [
+            { "id": "wu-jump-rope", "name": "Ugrókötél", "target": "3 perc" },
+            { "id": "wu-leg-swing", "name": "Láblendítés" },
+            { "id": "wu-lunge-twist", "name": "Kitörés törzsforgatással" },
+            { "id": "wu-a-skip", "name": "A-skip", "target": "2 × 20 m" },
+            { "id": "wu-pogo", "name": "Pogo", "target": "2 × 10" },
+            { "id": "wu-buildup", "name": "Felgyorsuló futás", "target": "2 × 40 m" }
+          ]
+        },
+        {
+          "title": "Ugrások",
+          "rest": "60–90 mp",
+          "items": [
+            { "id": "vertical-jump", "name": "Helyből magasugrás vagy dobozra ugrás", "sets": 3, "target": "3", "unit": "reps", "rest": "60–90 mp", "restSec": 75 },
+            { "id": "broad-jump", "name": "Helyből távolugrás", "sets": 3, "target": "3", "unit": "reps", "rest": "60–90 mp", "restSec": 75 },
+            { "id": "lateral-bound", "name": "Oldalirányú szökdelés", "note": "oldalanként", "sets": 2, "target": "4", "unit": "reps", "rest": "60–90 mp", "restSec": 75 },
+            { "id": "bounding", "name": "Bounding", "sets": 2, "target": "20 m", "unit": "done", "rest": "60–90 mp", "restSec": 75 }
+          ]
+        },
+        {
+          "title": "Sprint",
+          "note": "10 méterenként kb. 1 perc pihenő",
+          "items": [
+            {
+              "id": "sprint", "name": "Sprint", "sets": 6, "target": "30 m", "unit": "done", "rest": "kb. 3 perc", "restSec": 180,
+              "overrides": [{ "weeks": [1, 2], "target": "20 m", "rest": "kb. 2 perc", "restSec": 120 }]
+            },
+            { "id": "flying-sprint", "name": "Repülőrajtos sprint", "fromWeek": 4, "sets": 3, "setsLabel": "2–3", "target": "20 m", "unit": "done", "rest": "kb. 2 perc", "restSec": 120 }
+          ]
+        },
+        {
+          "title": "Levezetés (4 perc)",
+          "kind": "cooldown",
+          "items": [
+            { "id": "cd-walk", "name": "Séta" },
+            { "id": "cd-calf-hipflexor", "name": "Vádli- és csípőhajlító-nyújtás" }
+          ]
+        }
+      ]
+    },
+    "hspu": {
+      "name": "HSPU erő + skill + állóképesség",
+      "duration": "75–90 perc",
+      "blocks": [
+        {
+          "title": "Bemelegítés",
+          "kind": "warmup",
+          "items": [
+            { "id": "wu-wrist-mobility-sat", "name": "Wrist mobility", "target": "3 perc" },
+            { "id": "wu-shoulder-activation", "name": "Shoulder activation", "target": "2 × 10" },
+            { "id": "wu-handstand", "name": "Handstand gyakorlás", "target": "5 perc" }
+          ]
+        },
+        {
+          "title": "HSPU erő",
+          "items": [
+            { "id": "deficit-hspu", "name": "Deficit HSPU", "sets": 4, "target": "3–6", "unit": "reps", "rest": "3–4 perc", "restSec": 210, "rule": "dynamic" }
+          ]
+        },
+        {
+          "title": "Könnyű skill",
+          "items": [
+            { "id": "light-planche-hold", "name": "Light planche hold", "sets": 2, "target": "6–8", "unit": "sec", "rest": "2–3 perc", "restSec": 150, "rule": "static" },
+            { "id": "light-fl-hold", "name": "Light front lever hold", "sets": 2, "target": "6–8", "unit": "sec", "rest": "2–3 perc", "restSec": 150, "rule": "static" }
+          ]
+        },
+        {
+          "title": "Állóképesség",
+          "items": [
+            { "id": "bw-pullup", "name": "Bodyweight pull-up", "sets": 3, "target": "8–10", "unit": "reps", "rest": "90–150 mp", "restSec": 120, "rule": "endurance" },
+            { "id": "vest-dip", "name": "Dip súlymellénnyel", "sets": 3, "target": "10–15", "unit": "reps", "rest": "90–150 mp", "restSec": 120, "rule": "endurance" }
+          ]
+        },
+        {
+          "title": "Izomépítés",
+          "items": [
+            { "id": "lateral-raise", "name": "Oldalemelés", "isNew": true, "sets": 3, "target": "15–20", "unit": "kgreps", "rest": "60 mp", "restSec": 60, "rule": "weighted" }
+          ]
+        },
+        {
+          "title": "Törzs",
+          "items": [
+            { "id": "l-sit", "name": "L-sit", "sets": 3, "target": "10–20", "unit": "sec", "rest": "60 mp", "restSec": 60 }
+          ]
+        },
+        {
+          "title": "Levezetés",
+          "kind": "cooldown",
+          "items": [
+            { "id": "cd-wrist-mobility", "name": "Wrist mobility", "target": "5 perc" },
+            { "id": "cd-shoulder-mobility", "name": "Shoulder mobility", "target": "5 perc" }
+          ]
+        }
+      ]
+    },
+    "long-run": {
+      "name": "2. edzés: Hosszú futás",
+      "duration": "~55 perc",
+      "phaseNotes": { "bulk": "Tömegelés alatt ezen a napon +400–600 kcal." },
+      "blocks": [
+        {
+          "title": "Bemelegítés (3 perc)",
+          "kind": "warmup",
+          "items": [
+            { "id": "wu-walk", "name": "Séta" },
+            { "id": "wu-leg-swing-run", "name": "Láblendítés" }
+          ]
+        },
+        {
+          "title": "Futás",
+          "items": [
+            { "id": "long-run", "name": "Futás beszélgetős tempóban", "note": "a táv hetente legfeljebb 10%-kal nő", "sets": 1, "target": "40–45 perc", "unit": "run", "noDeload": true }
+          ]
+        },
+        {
+          "title": "Levezetés",
+          "kind": "cooldown",
+          "items": [
+            { "id": "cd-calf", "name": "Vádli" },
+            { "id": "cd-couch-run", "name": "Couch stretch" },
+            { "id": "cd-adductor", "name": "Adduktor" },
+            { "id": "cd-figure4", "name": "„4-es” nyújtás" }
+          ]
+        }
+      ]
+    }
+  },
+  "tests": {
+    "title": "Teszt",
+    "items": [
+      { "id": "test-planche", "name": "Planche – max tartásidő", "unit": "sec", "weekday": 1 },
+      { "id": "test-frontlever", "name": "Front lever – max tartásidő", "unit": "sec", "weekday": 2 },
+      { "id": "test-weighted-pullup", "name": "Súlyos húzódzkodás – legjobb sorozat", "unit": "kgreps", "weekday": 4 },
+      { "id": "test-weighted-dip", "name": "Súlyos tolódzkodás – legjobb sorozat", "unit": "kgreps", "weekday": 4 }
+    ]
+  },
+  "finalDay": {
+    "date": "2027-05-09",
+    "title": "Utolsó nap – végső teszt és fotó",
+    "photo": true
+  }
+}
